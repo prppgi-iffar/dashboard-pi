@@ -99,7 +99,7 @@
     .table-panel { margin-top: 16px; padding: 0; overflow: hidden; }
     .table-head { padding: 20px 20px 15px; display: flex; justify-content: space-between; gap: 16px; align-items: end; }
     .table-wrap { overflow-x: auto; border-top: 1px solid var(--line); }
-    table { width: 100%; border-collapse: collapse; min-width: 1040px; }
+    table { width: 100%; border-collapse: collapse; min-width: 900px; }
     th { text-align: left; background: var(--green-050); color: #405248; font-size: .75rem; padding: 12px 14px; border-bottom: 1px solid var(--line); }
     td { padding: 11px 14px; font-size: .79rem; border-bottom: 1px solid #e9eeeb; vertical-align: top; }
     tbody tr:hover { background: #f7faf8; }
@@ -194,7 +194,7 @@
       </div>
       <div class="table-wrap">
         <table>
-          <thead><tr><th>Código de Registro</th><th>Título</th><th>Tipo de P.I</th><th>Campus</th><th>Ano</th><th>Situação</th><th>Link</th></tr></thead>
+          <thead><tr><th>Título</th><th>Tipo de P.I</th><th>Campus</th><th>Ano</th><th>Situação</th><th>Link</th></tr></thead>
           <tbody id="detailTable"></tbody>
         </table>
       </div>
@@ -771,7 +771,6 @@
           ? `<a href="${escapeHtml(r.link)}" target="_blank" rel="noopener noreferrer">Abrir</a>`
           : '<span class="muted-cell">—</span>';
         return `<tr>
-          <td>${escapeHtml(r.registro)}</td>
           <td>${escapeHtml(r.titulo)}</td>
           <td>${escapeHtml(r.tipo)}</td>
           <td>${escapeHtml(r.campus)}</td>
@@ -779,7 +778,7 @@
           <td><span class="pill ${isArchivedStatus(r.situacao) ? 'archived' : ''}">${escapeHtml(r.situacao)}</span></td>
           <td>${linkHtml}</td>
         </tr>`;
-      }).join('') || '<tr><td colspan="7">Nenhum registro encontrado.</td></tr>';
+      }).join('') || '<tr><td colspan="6">Nenhum registro encontrado.</td></tr>';
     }
 
     function render() {
